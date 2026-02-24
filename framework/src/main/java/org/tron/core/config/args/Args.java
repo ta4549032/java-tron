@@ -256,6 +256,7 @@ public class Args extends CommonParameter {
     PARAMETER.allowTvmBlob = 0;
     PARAMETER.rpcMaxRstStream = 0;
     PARAMETER.rpcSecondsPerWindow = 0;
+    PARAMETER.allowTvmPrague = 0;
   }
 
   /**
@@ -1288,6 +1289,10 @@ public class Args extends CommonParameter {
     PARAMETER.allowTvmBlob =
         config.hasPath(Constant.COMMITTEE_ALLOW_TVM_BLOB) ? config
             .getInt(Constant.COMMITTEE_ALLOW_TVM_BLOB) : 0;
+
+    PARAMETER.allowTvmPrague =
+        config.hasPath(Constant.COMMITTEE_ALLOW_TVM_PRAGUE) ? config
+            .getInt(Constant.COMMITTEE_ALLOW_TVM_PRAGUE) : 0;
 
     logConfig();
   }
