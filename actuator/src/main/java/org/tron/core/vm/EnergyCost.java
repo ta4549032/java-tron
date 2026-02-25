@@ -387,6 +387,27 @@ public class EnergyCost {
             ? amountArrayMemoryNeeded : witnessArrayMemoryNeeded), 0, Op.VOTEWITNESS);
   }
 
+  public static long getVoteWitnessCost3(Program program) {
+    Stack stack = program.getStack();
+    long oldMemSize = program.getMemSize();
+    BigInteger amountArrayLength = stack.get(stack.size() - 1).value();
+    BigInteger amountArrayOffset = stack.get(stack.size() - 2).value();
+    BigInteger witnessArrayLength = stack.get(stack.size() - 3).value();
+    BigInteger witnessArrayOffset = stack.get(stack.size() - 4).value();
+
+    BigInteger wordSize = BigInteger.valueOf(DataWord.WORD_SIZE);
+
+    BigInteger amountArrayMemoryNeeded =
+        amountArrayLength.multiply(wordSize).add(wordSize).add(amountArrayOffset);
+
+    BigInteger witnessArrayMemoryNeeded =
+        witnessArrayLength.multiply(wordSize).add(wordSize).add(witnessArrayOffset);
+
+    return VOTE_WITNESS + calcMemEnergy(oldMemSize,
+        (amountArrayMemoryNeeded.compareTo(witnessArrayMemoryNeeded) > 0
+            ? amountArrayMemoryNeeded : witnessArrayMemoryNeeded), 0, Op.VOTEWITNESS);
+  }
+
   public static long getWithdrawRewardCost(Program ignored) {
     return WITHDRAW_REWARD;
   }

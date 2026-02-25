@@ -1978,7 +1978,7 @@ public class Program {
     int resourceCode = resourceType.intValue();
     if (FastByteComparisons.isEqual(owner, target)) {
       AccountCapsule ownerCapsule = getContractState().getAccount(owner);
-      if (resourceCode == 0) { //  for bandwidth
+      if (resourceCode == 0) { // for bandwidth
         if (ownerCapsule.getFrozenCount() != 0
             && ownerCapsule.getFrozenList().get(0).getFrozenBalance() != 0) {
           return ownerCapsule.getFrozenList().get(0).getExpireTime();
@@ -2283,11 +2283,11 @@ public class Program {
       VoteWitnessParam param = new VoteWitnessParam();
       param.setVoterAddress(owner);
       byte[] witnessArrayData = memoryChunk(
-          addExact(witnessArrayOffset, DataWord.WORD_SIZE,  VMConfig.disableJavaLangMath()),
-          multiplyExact(witnessArrayLength, DataWord.WORD_SIZE,  VMConfig.disableJavaLangMath()));
+          addExact(witnessArrayOffset, DataWord.WORD_SIZE, VMConfig.disableJavaLangMath()),
+          multiplyExact(witnessArrayLength, DataWord.WORD_SIZE, VMConfig.disableJavaLangMath()));
       byte[] amountArrayData = memoryChunk(
-          addExact(amountArrayOffset, DataWord.WORD_SIZE,  VMConfig.disableJavaLangMath()),
-          multiplyExact(amountArrayLength, DataWord.WORD_SIZE,  VMConfig.disableJavaLangMath()));
+          addExact(amountArrayOffset, DataWord.WORD_SIZE, VMConfig.disableJavaLangMath()),
+          multiplyExact(amountArrayLength, DataWord.WORD_SIZE, VMConfig.disableJavaLangMath()));
 
       for (int i = 0; i < witnessArrayLength; i++) {
         DataWord witness = new DataWord(Arrays.copyOfRange(witnessArrayData,
